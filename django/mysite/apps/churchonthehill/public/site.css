@@ -74,6 +74,13 @@ time, .kicker { font-size: clamp(15px, 1.4vw, 20px); color: var(--muted); font-w
 .fullscreen-active .controls {
   position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
   background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+  opacity: .5;
+  transition: opacity 160ms ease;
+}
+.fullscreen-active .controls:hover,
+.fullscreen-active .controls:has(:focus-visible) { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .fullscreen-active .controls { transition: none; }
 }
 .fullscreen-active .controls .wrap { width: auto; min-height: 0; padding: 5px; }
 .fullscreen-message {
