@@ -70,6 +70,31 @@ tbody th, tbody td { border-bottom: 1px solid var(--line); }
 tbody th { font-weight: 550; }
 tfoot { background: #e3ead7; font-weight: bold; }
 .note { color: var(--muted); margin-top: .9em; font-size: clamp(14px, 1.35vw, 25px); line-height: 1.45; }
+.ledger .sheet { width: min(1820px, 94%); }
+.ledger-tables { display: grid; grid-template-columns: 4fr 5fr; gap: 2%; align-items: start; }
+.ledger table { font-size: clamp(13px, min(1.5vw, 2.7vh), 29px); }
+.ledger caption { text-align: left; font-weight: 700; color: var(--olive); margin-bottom: .4em; }
+.ledger th, .ledger td { padding: .24em .28em; }
+.ledger th[scope="row"], .ledger th[scope="rowgroup"] { text-align: left; }
+.ledger th[scope="rowgroup"] { color: var(--olive); vertical-align: top; }
+.ledger td { white-space: nowrap; }
+@media (max-width: 760px) and (orientation: portrait) {
+  .ledger-tables { grid-template-columns: 1fr; gap: 12px; }
+  .ledger table { font-size: clamp(12px, 3.3vw, 17px); }
+}
+@media (max-width: 760px) and (max-height: 740px) and (orientation: portrait) {
+  .ledger .sheet { padding-block: 6px; }
+  .ledger .chapter { margin-bottom: 2px; }
+  .ledger h2 { font-size: 25px; margin-bottom: 6px; }
+  .ledger .note { font-size: 11px; margin-top: 6px; }
+  .ledger-tables { gap: 6px; }
+  .ledger th, .ledger td { padding: .08em .12em; line-height: 1.18; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .ledger table { font-size: clamp(10px, 1.52vw, 15px); }
+  .ledger th, .ledger td { padding: .06em .12em; line-height: 1.18; }
+  .ledger .sheet { padding-block: 5px; }
+}
 .controls { border-top: 1px solid var(--line); }
 .controls nav { display: flex; gap: 12px; margin-left: auto; align-items: center; }
 .controls button { background: white; border: 1px solid var(--muted); color: var(--ink); width: 44px; height: 44px; font-size: 20px; border-radius: 50%; cursor: pointer; }
