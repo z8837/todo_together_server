@@ -15,6 +15,7 @@ def route(url, filename, content_type):
 
 
 urlpatterns = [
+    route("church-logo.webp", "church-logo.webp", "image/webp"),
     route("", "index.html", "text/html; charset=utf-8"),
     route("reports/2026-12-06/", "report.html", "text/html; charset=utf-8"),
     route("site.css", "site.css", "text/css; charset=utf-8"),
