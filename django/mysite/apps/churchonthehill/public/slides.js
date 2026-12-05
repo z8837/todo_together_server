@@ -52,13 +52,22 @@ if (fullscreen && requestFullscreen && exitFullscreen &&
   document.addEventListener("fullscreenchange", syncFullscreen);
   document.addEventListener("webkitfullscreenchange", syncFullscreen);
   document.addEventListener("webkitfullscreenerror", showError);
-  fullscreen.addEventListener("click", async () => {
+  async function toggleFullscreen() {
     try {
       if (isFullscreen()) await exitFullscreen.call(document);
       else await requestFullscreen.call(root);
     } catch {
       showError();
     }
+  }
+  fullscreen.addEventListener("click", toggleFullscreen);
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "f" && event.key !== "F") return;
+    if (event.repeat || event.defaultPrevented || event.isComposing ||
+        event.ctrlKey || event.altKey || event.metaKey) return;
+    if (event.target.isContentEditable || event.target.closest?.("input, textarea, select")) return;
+    event.preventDefault();
+    toggleFullscreen();
   });
   syncFullscreen();
 }
