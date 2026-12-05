@@ -29,3 +29,36 @@ document.addEventListener("keydown", (event) => {
 });
 
 showSlide(0);
+
+const fullscreen = document.querySelector("#fullscreen");
+const root = document.documentElement;
+const requestFullscreen = root.requestFullscreen || root.webkitRequestFullscreen;
+const exitFullscreen = document.exitFullscreen || document.webkitExitFullscreen;
+if (fullscreen && requestFullscreen && exitFullscreen &&
+    (document.fullscreenEnabled ?? document.webkitFullscreenEnabled)) {
+  const message = document.querySelector(".fullscreen-message");
+  const isFullscreen = () => (document.fullscreenElement || document.webkitFullscreenElement) === root;
+  function syncFullscreen() {
+    const active = isFullscreen();
+    document.body.classList.toggle("fullscreen-active", active);
+    fullscreen.textContent = active ? "전체화면 종료" : "전체화면";
+    message.hidden = true;
+  }
+  function showError() {
+    message.textContent = "브라우저가 전체화면 전환을 허용하지 않았습니다.";
+    message.hidden = false;
+  }
+  fullscreen.hidden = false;
+  document.addEventListener("fullscreenchange", syncFullscreen);
+  document.addEventListener("webkitfullscreenchange", syncFullscreen);
+  document.addEventListener("webkitfullscreenerror", showError);
+  fullscreen.addEventListener("click", async () => {
+    try {
+      if (isFullscreen()) await exitFullscreen.call(document);
+      else await requestFullscreen.call(root);
+    } catch {
+      showError();
+    }
+  });
+  syncFullscreen();
+}
