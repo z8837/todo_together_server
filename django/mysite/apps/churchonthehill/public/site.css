@@ -135,6 +135,11 @@ tfoot { background: #e3ead7; font-weight: bold; }
 .ledger .note { margin-top: .4em; }
 @media (max-width: 650px) and (orientation: portrait) {
   .ledger .account-tree th, .ledger .account-tree td { padding-inline: .22em; }
+  .budget-comparison table, .budget-comparison .account-tree { font-size: clamp(11px, 3.1vw, 18px); }
+  .budget-comparison thead th { word-break: keep-all; }
+  .budget-comparison .account-tree tbody tr:not(.account) th { padding-left: 1.2em; }
+  .budget-comparison .account-tree tbody tr:not(.account) th::before,
+  .budget-comparison .account-tree tbody tr:not(.account) th::after { left: .3em; }
 }
 @media (max-height: 780px) {
   .ledger .sheet h2 { font-size: clamp(24px, 5vh, 42px); margin-bottom: .15em; }
