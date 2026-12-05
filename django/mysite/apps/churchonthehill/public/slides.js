@@ -8,6 +8,7 @@ let current = 0;
 function showSlide(index) {
   current = Math.max(0, Math.min(index, slides.length - 1));
   slides.forEach((slide, i) => { slide.hidden = i !== current; });
+  stage.scrollTop = 0;
   position.textContent = `${current + 1} / ${slides.length}`;
   prev.disabled = current === 0;
   next.disabled = current === slides.length - 1;
